@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Football English</title>
+<meta name="claude:search" content="축구 영어 학습 앱. 선수·감독·코치의 훈련 표현, 중계 표현, 팬 표현, 포지션·규칙·훈련·이적 용어 178개를 장면 그림과 함께 암기 카드, 뜻 고르기·빈칸 채우기·듣기 퀴즈로 공부하고, 대화 역할 연습과 따라 말하기로 말하기도 연습한다. 초록 잔디 위 전광판 느낌의 모바일 학습 도구이며 영어 플래시카드 앱과 비슷하다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef3ec;--card:#fff;--tx:#17221a;--mu:#65736a;--ac:#1f6b34;--acx:#fff;--yl:#f2c230;--ok:#2e9e50;--no:#d33a2f;--bd:#d6dfd4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1510;--card:#18221b;--tx:#e8efe9;--mu:#93a398;--ac:#4cc26e;--acx:#0e1510;--bd:#2a382d}}
+:root[data-theme="dark"]{--bg:#0e1510;--card:#18221b;--tx:#e8efe9;--mu:#93a398;--ac:#4cc26e;--acx:#0e1510;--bd:#2a382d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.5 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:14px}
+h1,h2,.en{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0}
+h1{font-size:28px;font-weight:800;letter-spacing:.5px}
+h2{font-size:32px;font-weight:800;line-height:1.1}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.mu{color:var(--mu);font-size:14px}
+.row{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.chip,.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px}
+.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.tab{flex:1;border-radius:10px;padding:9px 0;font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:8px}
+svg{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:12px}
+.ex{font-style:italic;margin:8px 0}
+.tip{color:var(--mu);font-size:14px}
+.pri,.opt{width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:12px;font:inherit;text-align:left;margin-top:8px}
+.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);text-align:center;font-weight:700}
+.opt:disabled{opacity:1;color:var(--tx)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.nav{display:flex;gap:8px;margin-top:10px}
+.nav button{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:11px;font:inherit}
+.nav .k{flex:2}
+.li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.li b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.bub{max-width:88%;padding:8px 12px;border-radius:14px;margin:8px 0;background:var(--bg);border:1px solid var(--bd)}
+.bub.m{margin-left:auto;background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.bub.m .mu{color:inherit;opacity:.8}
+.sc{font-size:34px;font-weight:800;font-family:"Barlow Condensed",sans-serif}
+.ti{width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+button:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>⚽ Football English</h1><span class="mu" id="pg"></span></div>
+<div class="row" id="cats"></div>
+<div class="row" id="tabs"></div>
+<div id="v"></div>
+<p class="mu" id="sm" role="status" style="text-align:center"></p>
+</main>
+<script>
+// [분류, 영어, 뜻, 예문, 장면, 팁]  c=선수·감독·코치  b=중계  f=팬
+const D=[
+["c","Man on!","뒤에 상대 선수 붙었어!","“Man on, turn!” the captain shouted.","press","볼 가진 선수에게 압박이 온다는 콜"],
+["c","Switch the play","공격 방향을 반대편으로 전환해","“Switch the play to the left wing!”","cross","한쪽에 몰린 상대를 풀 때 쓰는 지시"],
+["c","Push up!","라인을 올려!","“Push up, we’re too deep!”","offside","수비 라인을 전진시키라는 뜻"],
+["c","Track back","빨리 수비로 복귀해","“Track back, don’t leave him alone!”","run",""],
+["c","Mark your man","맡은 선수를 마크해","“Mark your man at corners.”","press","코너킥 수비 때 자주 나옴"],
+["c","Keep your shape","대형을 유지해","“Stay compact and keep your shape.”","tactic",""],
+["c","Rondo","론도 (원형 패스 훈련)","“We start training with a rondo.”","tactic","좁은 공간 패스·압박 훈련"],
+["c","Time!","시간 있어! (압박 없음)","“Time, take a touch!”","press","주변에 상대가 없으니 여유 있게 하라는 콜"],
+["c","You’re coming on","교체 투입이야","“Warm up, you’re coming on.”","sub",""],
+["c","Second ball!","세컨드볼 잡아!","“Win the second ball!”","cross","헤딩 경합 뒤 흘러나온 공"],
+["b","He’s through on goal!","골키퍼와 1대1 찬스!","“He’s through on goal… and he shoots!”","shot",""],
+["b","Whipped in a cross","날카로운 크로스를 올렸다","“Whipped in a cross from the right.”","cross","whip = 채찍처럼 빠르게 감아 올리다"],
+["b","What a save!","엄청난 선방!","“What a save from the keeper!”","save",""],
+["b","It hits the woodwork","골대를 맞혔다","“It hits the woodwork!”","bar","woodwork = 골포스트·크로스바"],
+["b","The flag is up","부심이 깃발을 들었다 (오프사이드)","“The flag is up for offside.”","offside",""],
+["b","Penalty awarded","페널티킥이 선언됐다","“Penalty awarded to the home side.”","pen",""],
+["b","Shown a yellow card","옐로카드를 받았다","“He’s shown a yellow card for the tackle.”","yellow","booked 라고도 함"],
+["b","Sent off","퇴장당했다","“He’s sent off after a second booking.”","red",""],
+["b","Added time","추가시간","“Four minutes of added time.”","clock","stoppage time 도 같은 뜻"],
+["b","Curls it over the wall","수비벽을 넘겨 감아 찼다","“He curls it over the wall!”","freekick",""],
+["f","Get in!","들어갔다! (골 환호)","“GET IN! What a strike!”","crowd","영국식 골 환호"],
+["f","Top bins","골대 상단 구석","“He’s put it in the top bins!”","shot","가장 멋진 골 위치를 뜻하는 속어"],
+["f","Clean sheet","무실점 경기","“Another clean sheet for us!”","save",""],
+["f","Hat-trick","한 경기 3골","“He scored a hat-trick!”","shot",""],
+["f","Park the bus","극단적 수비 (버스 세우기)","“They parked the bus and held on.”","tactic","골문 앞에 전원이 내려앉는 수비"],
+["f","Own goal","자책골","“That’s a cruel own goal.”","shot",""],
+["f","Derby day","더비 경기날","“It’s derby day, the whole city is buzzing!”","crowd","같은 지역 라이벌 경기"],
+["f","Man of the match","경기 최우수선수","“He’s my man of the match.”","crowd","MOTM 으로 줄여 씀"],
+["f","That’s a joke, ref!","심판 판정 어이없네!","“That’s a joke, ref! Open your eyes!”","yellow","불만 표현이라 격한 말투 주의"],
+["f","Relegation battle","강등권 싸움","“They’re in a relegation battle.”","crowd",""],
+["c","Get tight","바짝 붙어서 마크해","“Get tight on him!”","press",""],
+["c","Drop deep","깊게 내려와서 받아","“Drop deep and receive the ball.”","run",""],
+["c","Stay compact","간격을 좁게 유지해","“Stay compact between the lines.”","tactic",""],
+["c","Square it!","옆으로 패스해!","“Square it to him!”","cross","square = 횡패스"],
+["c","Play it short","짧게 연결해","“Play it short from the corner.”","cross",""],
+["c","Hold the line","수비 라인을 유지해","“Hold the line, don’t step up yet.”","offside",""],
+["c","Press high","높은 위치에서 압박해","“Press high and win it back.”","press",""],
+["c","Overlap","오버래핑해 (바깥으로 돌아 올라가)","“Overlap and give him an option.”","run",""],
+["c","Cover!","커버해줘!","“Cover! I’m stepping out.”","press","동료가 압박하러 나가면 뒤를 막아 주는 콜"],
+["c","Leave it!","놔둬! (내가 안 건드릴게)","“Leave it, he’s got it!”","save","공을 건드리지 말라는 콜"],
+["c","Keeper’s!","골키퍼 공이야!","“Keeper’s!” the defender called.","save",""],
+["c","Warm-up drills","워밍업 훈련","“We do warm-up drills before every session.”","run",""],
+["c","Take your time","서두르지 마","“Take your time, nobody’s on you.”","press",""],
+["c","Pull the trigger","망설이지 말고 슈팅해","“Pull the trigger, shoot!”","shot",""],
+["b","He takes it down beautifully","멋지게 볼을 컨트롤한다","“He takes it down beautifully.”","press",""],
+["b","Dribbles past two defenders","수비수 둘을 제치고 드리블한다","“He dribbles past two defenders.”","run",""],
+["b","Slots it home","침착하게 밀어 넣었다","“He slots it home.”","shot","slot = 좁은 틈으로 정확히 넣다"],
+["b","Fires it wide","골대 옆으로 벗어났다","“He fires it wide of the post.”","shot",""],
+["b","Blazes it over the bar","크로스바 위로 날려 버렸다","“He blazes it over the bar.”","bar",""],
+["b","Heads it clear","헤딩으로 걷어냈다","“The defender heads it clear.”","cross",""],
+["b","Gives away possession","공을 빼앗겼다 (소유권을 내줬다)","“He gives away possession in midfield.”","press",""],
+["b","Wins a corner","코너킥을 얻어냈다","“Wins a corner for the away side.”","cross",""],
+["b","Takes the free kick","프리킥을 찬다","“He takes the free kick from 25 yards.”","freekick",""],
+["b","Hits the post","골포스트를 맞혔다","“He hits the post!”","bar",""],
+["b","Makes it 2–1","2대 1을 만들었다","“Makes it 2–1 just before half-time.”","shot",""],
+["b","Half-time whistle","전반 종료 휘슬","“There’s the half-time whistle.”","clock45",""],
+["b","Goes down in the box","박스 안에서 넘어졌다","“He goes down in the box!”","pen","다이빙 논란 때 자주 나옴"],
+["b","VAR is checking","VAR이 확인 중이다","“VAR is checking for a possible handball.”","offside",""],
+["f","Banger","대박 골 (속어)","“That goal was an absolute banger!”","shot",""],
+["f","Scenes!","난리 났다! (환호 장면)","“Scenes! The stadium is going wild!”","crowd","감격할 때 쓰는 영국식 속어"],
+["f","Come on you boys!","힘내라! (응원 구호)","“Come on you boys!” the fans sang.","crowd",""],
+["f","Matchday","경기날","“Matchday vibes are the best.”","crowd",""],
+["f","Season ticket","시즌권","“I’ve had a season ticket for ten years.”","crowd",""],
+["f","Away end","원정 팬석","“The away end was loud all night.”","crowd",""],
+["f","Chant","응원가, 응원 구호","“The fans started a chant.”","crowd",""],
+["f","Offside, ref!","오프사이드잖아, 심판!","“Offside, ref! Are you serious?”","offside",""],
+["f","Robbed","도둑맞았다 (억울한 판정·결과)","“We were robbed!”","red",""],
+["f","Bottled it","결정적일 때 쫄았다","“They bottled it in the final.”","yellow","bottle = 겁먹다 (속어)"],
+["f","Silverware","우승 트로피","“This team is hungry for silverware.”","crowd",""],
+["f","Title race","우승 경쟁","“It’s a tight title race this year.”","tactic",""],
+["p","Goalkeeper","골키퍼 (GK)","“The goalkeeper saved a penalty.”","save","keeper 로 줄여 부름"],
+["p","Sweeper keeper","스위퍼 키퍼 (수비 뒤 공간까지 나오는 골키퍼)","“A sweeper keeper starts the attack with his feet.”","save",""],
+["p","Centre-back","센터백 (CB)","“The centre-back won every header.”","cross","미국식 철자는 center-back"],
+["p","Full-back","풀백, 측면 수비수 (FB)","“The full-back raced down the wing.”","run","left-back, right-back 으로 나뉨"],
+["p","Wing-back","윙백 (공격 가담이 많은 측면 수비수)","“The wing-back supports the attack all game.”","run",""],
+["p","Sweeper","스위퍼 (수비 라인 뒤를 책임지는 수비수)","“The sweeper cleared the danger.”","tactic",""],
+["p","Defensive midfielder","수비형 미드필더 (CDM)","“The defensive midfielder shields the defence.”","press","holding midfielder 라고도 함"],
+["p","Central midfielder","중앙 미드필더 (CM)","“The central midfielder controls the tempo.”","tactic",""],
+["p","Attacking midfielder","공격형 미드필더 (CAM)","“The attacking midfielder plays between the lines.”","press",""],
+["p","Box-to-box midfielder","박스 투 박스 미드필더 (공수 활동량이 많음)","“A box-to-box midfielder covers every blade of grass.”","run",""],
+["p","Playmaker","플레이메이커 (경기를 풀어 가는 선수)","“He is the team’s playmaker.”","cross",""],
+["p","Winger","윙어 (측면 공격수)","“The winger cut inside and shot.”","run",""],
+["p","Striker","스트라이커 (ST)","“The striker scored twice.”","shot","forward 와 거의 같은 뜻"],
+["p","Centre-forward","센터포워드 (CF)","“The centre-forward holds up the ball.”","shot",""],
+["p","Target man","타깃맨 (높이와 힘으로 공을 받아 주는 공격수)","“Their target man wins every long ball.”","cross",""],
+["p","False nine","제로톱 (내려와서 연결하는 가짜 9번)","“The coach used a false nine.”","tactic",""],
+["p","Number ten","10번 (공격형 미드필더 역할)","“He plays as the number ten.”","tactic","등번호가 포지션 이름이 되기도 함"],
+["p","Captain","주장","“The captain wears the armband.”","crowd",""],
+["p","Substitute","교체 선수","“The substitute scored the winner.”","sub","sub 로 줄여 씀"],
+["p","Bench","벤치 (후보 선수석)","“He started the match on the bench.”","sub",""],
+["p","Starting XI","선발 11명","“The starting XI was announced an hour before kick-off.”","tactic","XI = eleven"],
+["p","Back four","포백 수비","“They play with a back four.”","tactic",""],
+["p","Back three","스리백 수비","“The coach switched to a back three.”","tactic",""],
+["p","Formation","포메이션 (선수 배치)","“What formation are they playing?”","tactic","4-4-2, 4-3-3 처럼 숫자로 표현"],
+["p","Manager","감독 (영국식)","“The manager made a double substitution.”","tactic","미국에서는 head coach"],
+["p","Referee","주심","“The referee blew the whistle.”","yellow",""],
+["p","Assistant referee","부심 (선심)","“The assistant referee raised the flag.”","offside","예전 표현은 linesman"],
+["p","Fourth official","대기심","“The fourth official shows the added time.”","sub",""],
+["r","Foul","파울","“That was a clear foul.”","foul",""],
+["r","Handball","핸드볼 (손으로 공을 건드린 반칙)","“The referee spotted a handball.”","hand",""],
+["r","Advantage","어드밴티지 (반칙 불고 경기를 계속 진행)","“The referee played advantage.”","adv",""],
+["r","Indirect free kick","간접 프리킥","“An indirect free kick was awarded inside the box.”","indirect","직접 슈팅으로 득점할 수 없음"],
+["r","Throw-in","스로인","“It’s their throw-in.”","throwin",""],
+["r","Goal kick","골킥","“The keeper takes the goal kick.”","goalkick",""],
+["r","Corner kick","코너킥","“He swung in a corner kick.”","corner","corner 만 써도 됨"],
+["r","Kick-off","킥오프 (경기 시작)","“Kick-off is at three o’clock.”","kickoff",""],
+["r","Full-time","경기 종료","“The full-time whistle blew.”","ft",""],
+["r","Extra time","연장전","“The match went to extra time.”","et",""],
+["r","Penalty shoot-out","승부차기","“They won on a penalty shoot-out.”","shootout",""],
+["r","Booked","경고(옐로카드)를 받은","“He was booked for a late tackle.”","yellow",""],
+["r","Second yellow","경고 누적 (두 번째 옐로카드)","“He picked up a second yellow.”","yy","결과는 퇴장"],
+["r","Straight red","다이렉트 퇴장 (바로 레드카드)","“It was a straight red card.”","red",""],
+["r","Dissent","심판 판정에 대한 항의","“He was booked for dissent.”","dissent",""],
+["r","Diving","다이빙 (반칙을 얻으려는 속임 동작)","“He was booked for diving.”","dive","simulation 이라고도 함"],
+["r","Time-wasting","시간 끌기","“He was booked for time-wasting.”","waste",""],
+["r","Sliding tackle","슬라이딩 태클","“A sliding tackle won the ball.”","slide",""],
+["r","Dangerous play","위험한 플레이","“The referee called dangerous play.”","danger",""],
+["r","Offside trap","오프사이드 트랩","“They played the offside trap perfectly.”","trap",""],
+["r","Onside","온사이드 (오프사이드가 아님)","“The striker was onside.”","onside",""],
+["r","Goal-line technology","골라인 판독 기술","“Goal-line technology confirmed the goal.”","glt",""],
+["r","Pitchside monitor","경기장 옆 비디오 판독 모니터","“The referee ran to the pitchside monitor.”","monitor","VAR 확인 때 심판이 봄"],
+["r","Disallowed goal","취소된 골","“A disallowed goal for offside.”","nogoal",""],
+["r","Final whistle","종료 휘슬","“The final whistle brought the crowd to its feet.”","whistle",""],
+["r","Penalty spot","페널티 지점","“The ball sat on the penalty spot.”","pen",""],
+["r","Touchline","터치라인 (측면 경계선)","“He ran down the touchline.”","touch",""],
+["r","Technical area","테크니컬 에어리어 (감독이 서 있는 구역)","“The manager stayed in the technical area.”","tech",""],
+["t","Warm-up","워밍업","“We start with a warm-up.”","jog",""],
+["t","Cool-down","쿨다운 (운동 후 정리 운동)","“Finish with a ten-minute cool-down.”","bottle",""],
+["t","Stretching","스트레칭","“Stretching prevents injuries.”","stretch",""],
+["t","Sprint","전력 질주","“He can sprint thirty metres in four seconds.”","sprint",""],
+["t","Stamina","지구력, 체력","“He has great stamina.”","battery",""],
+["t","Endurance","지구력 (오래 버티는 힘)","“Long runs build endurance.”","road",""],
+["t","Agility","민첩성","“Ladder drills improve agility.”","ladder",""],
+["t","Strength training","근력 운동","“He does strength training twice a week.”","dumbbell",""],
+["t","Passing drill","패스 훈련","“We run a passing drill every morning.”","triangle",""],
+["t","Small-sided game","소규모 게임 (적은 인원 미니 경기)","“Today’s session ends with a small-sided game.”","mini",""],
+["t","Set-piece practice","세트피스 연습","“We spend Friday on set-piece practice.”","freekick",""],
+["t","Shooting practice","슈팅 연습","“Strikers stay behind for shooting practice.”","target",""],
+["t","Pre-season","프리시즌 (시즌 전 준비 기간)","“The squad flew abroad for pre-season.”","preseason",""],
+["t","Training session","훈련 세션","“He missed the training session.”","stopwatch",""],
+["t","Training ground","훈련장","“The club’s training ground is outside the city.”","cones",""],
+["t","Fitness coach","피지컬 코치","“The fitness coach designed the plan.”","clip",""],
+["t","Goalkeeping coach","골키퍼 코치","“The goalkeeping coach runs separate drills.”","glove",""],
+["t","Hamstring","햄스트링 (허벅지 뒤 근육)","“He pulled his hamstring.”","hamstring","축구에서 가장 흔한 근육 부상"],
+["t","Muscle strain","근육 염좌 (근육이 늘어난 부상)","“He has a muscle strain.”","strain",""],
+["t","Cramp","쥐 (근육 경련)","“He’s down with cramp.”","cramp",""],
+["t","Recovery","회복","“Ice baths help recovery.”","zzz",""],
+["t","Ice bath","아이스 배스 (얼음물 목욕)","“He took an ice bath after the match.”","tub",""],
+["t","Rehab","재활","“He’s in rehab after surgery.”","crutch","rehabilitation 의 줄임말"],
+["t","Fully fit","완전히 회복한 상태","“He’s fully fit again.”","check",""],
+["t","Match fitness","경기 체력 (실전 컨디션)","“He needs time to regain match fitness.”","pulse",""],
+["t","Injury","부상","“He suffered a long-term injury.”","stretcher",""],
+["m","Transfer window","이적 시장 (이적 가능 기간)","“The transfer window closes tonight.”","window",""],
+["m","Transfer fee","이적료","“The transfer fee was a club record.”","fee",""],
+["m","Signing","영입 (영입 선수)","“Their summer signing scored on his debut.”","contract",""],
+["m","Loan","임대","“He went out on loan.”","loan",""],
+["m","Free transfer","자유 계약 이적 (이적료 없음)","“He joined on a free transfer.”","freetag",""],
+["m","Release clause","방출 조항 (바이아웃)","“His release clause is fifty million.”","clause",""],
+["m","Contract extension","계약 연장","“He signed a contract extension.”","extend",""],
+["m","Out of contract","계약 만료 상태","“He’s out of contract in June.”","calendar",""],
+["m","Agent","에이전트 (선수 대리인)","“His agent is negotiating.”","agent",""],
+["m","Medical","메디컬 테스트","“He passed his medical.”","medical",""],
+["m","Here we go!","이적 확정! (기자들이 확정 때 쓰는 문구)","“Here we go! The deal is done.”","herewego",""],
+["m","Deal done","계약 성사","“Deal done, he joins on Monday.”","deal",""],
+["m","Bid","이적 제안 (입찰)","“The club made a £30m bid.”","bid",""],
+["m","Deadline day","이적 시장 마감일","“Deadline day is always chaotic.”","deadline",""],
+["m","Youth academy","유소년 아카데미","“He came through the youth academy.”","youth",""],
+["m","Scout","스카우트 (선수 발굴 담당)","“A scout watched the game.”","scout",""],
+["m","Squad","선수단","“He’s not in the squad.”","squad",""],
+["m","First team","1군","“He made his first team debut.”","firstteam",""],
+["m","Reserves","2군, 예비 팀","“He plays for the reserves.”","reserves",""],
+["m","Chairman","구단 회장","“The chairman backed the manager.”","chairman",""],
+["m","Owner","구단주","“The new owner promised investment.”","stadium",""],
+["m","Sporting director","단장 (스포츠 디렉터)","“The sporting director led the signing.”","clip",""],
+["m","Wage bill","인건비 (선수단 임금 총액)","“The club cut its wage bill.”","bars",""],
+["m","Promotion","승격","“They won promotion to the top flight.”","up",""],
+["m","Relegation","강등","“Relegation would be a disaster.”","down",""],
+["m","Top flight","1부 리그","“They’re back in the top flight.”","trophy",""]
+];
+const CAT={all:"전체",c:"선수·감독·코치",b:"중계",f:"팬",p:"포지션",r:"규칙·심판",t:"훈련·피지컬",m:"이적·구단"};
+const R_="#d33a2f",U_="#2b6cd9";
+const P=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#f1c9a0"/><rect x="${x-5}" y="${y+5}" width="10" height="13" rx="4" fill="${c}"/>`;
+const B=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#222"/>`;
+const G=`<rect x="72" y="6" width="56" height="22" fill="none" stroke="#fff" stroke-width="2"/>`;
+const T=(x,y,t,s=14,f="#fff")=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-weight="800">${t}</text>`;
+const L=(d,w=1.5)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-dasharray="3"/>`;
+const card=c=>P(55,48,"#222")+`<path d="M62 62L98 40" stroke="#222" stroke-width="3"/><rect x="96" y="14" width="30" height="42" rx="4" fill="${c}" transform="rotate(14 111 35)"/>`;
+const S={
+shot:()=>G+P(100,78,R_)+B(100,66)+P(92,12,U_)+L("M100 64L114 16")+B(114,14),
+save:()=>G+P(98,12,U_)+`<path d="M92 20L76 12" stroke="${U_}" stroke-width="3"/>`+B(73,11)+T(100,80,"SAVE!",22),
+bar:()=>G+B(100,7)+T(100,70,"CLANG!",24)+P(100,95,R_),
+cross:()=>G+P(25,80,R_)+B(37,86)+L("M37 86Q70 5 118 40")+P(118,48,R_)+P(136,60,U_),
+offside:()=>`<path d="M0 46H200" stroke="#f2c230" stroke-width="2" stroke-dasharray="5"/>`+P(78,20,R_)+P(110,50,U_)+P(40,78,R_)+B(52,88)+`<path d="M180 66V98" stroke="#fff" stroke-width="2"/><path d="M180 66h15v10h-15z" fill="#f2c230"/>`,
+pen:()=>`<path d="M45 6V52H155V6" fill="none" stroke="#fff" stroke-width="1.5"/>`+G+P(98,12,U_)+B(100,62)+P(86,80,R_),
+yellow:()=>card("#fdd835"),
+red:()=>card("#e53935"),
+clock:()=>`<circle cx="100" cy="55" r="42" fill="#fff"/>`+T(100,64,"90+4",26,"#17221a"),
+freekick:()=>G+[66,82,98,114].map(x=>P(x,42,U_)).join("")+B(58,96)+P(44,88,R_)+L("M58 96Q70 0 126 20"),
+sub:()=>`<rect x="52" y="20" width="96" height="58" rx="6" fill="#222"/>`+T(100,52,"10 ↔ 7",24)+T(100,70,"SUB",11,"#f2c230")+P(24,70,R_)+P(176,70,R_),
+press:()=>P(78,52,R_)+B(90,70)+P(112,48,U_)+`<circle cx="140" cy="28" r="12" fill="#f2c230"/>`+T(140,35,"!",20,"#17221a"),
+run:()=>P(52,70,R_)+`<path d="M66 82H150" stroke="#fff" stroke-width="3"/><path d="M150 75l12 7-12 7z" fill="#fff"/>`+P(120,30,U_),
+tactic:()=>`<rect x="14" y="8" width="172" height="94" rx="8" fill="#263238"/>`+[[40,55],[75,22],[75,48],[75,74],[115,26],[115,55],[115,84]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff"/>`).join("")+L("M80 55H150",2),
+crowd:()=>T(100,36,"GOAL!",30,"#f2c230")+Array.from({length:9},(_,k)=>{const x=14+k*21,c=k%2?"#fff":R_;return`<circle cx="${x}" cy="84" r="7" fill="${c}"/><path d="M${x-6} 94L${x-11} 78M${x+6} 94L${x+11} 78" stroke="${c}" stroke-width="3"/>`}).join("")
+};
+const DOC=`<rect x="62" y="10" width="76" height="90" rx="4" fill="#fff"/><path d="M74 28H126M74 40H126M74 52H108" stroke="#9aa5a0" stroke-width="3"/>`;
+const SH=(x,y,n,c,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12-14L-5-18H5L12-14L19-6L12-1L10-4V16H-10V-4L-12-1L-19-6Z" fill="${c}"/>`+T(x,y+8*s,n,12*s);
+const CL=(x,c,t)=>`<circle cx="${x}" cy="55" r="24" fill="${c}"/>`+T(x,61,t,18);
+const AR=(a,b,y)=>`<path d="M${a} ${y}H${b}" stroke="#fff" stroke-width="3"/><path d="M${b} ${y-7}l12 7-12 7z" fill="#fff"/>`;
+const CAL=(h,t,s)=>`<rect x="52" y="14" width="96" height="82" rx="6" fill="#fff"/><path d="M52 20a6 6 0 0 1 6-6H142a6 6 0 0 1 6 6V36H52z" fill="#d33a2f"/>`+T(100,31,h,12)+T(100,78,t,s,"#17221a");
+Object.assign(S,{
+window:()=>`<rect x="58" y="10" width="84" height="82" rx="4" fill="#cfe8ff" stroke="#fff" stroke-width="5"/><path d="M100 10V92M58 51H142" stroke="#fff" stroke-width="5"/>`+T(100,106,"TRANSFER WINDOW",10),
+fee:()=>`<rect x="40" y="28" width="120" height="56" rx="6" fill="#e8f5e9"/><circle cx="100" cy="56" r="19" fill="#2e7d32"/>`+T(100,65,"£",24)+T(56,46,"£",14,"#2e7d32")+T(144,74,"£",14,"#2e7d32"),
+contract:()=>DOC+`<path d="M74 84q8-14 14 0t14 0 14 0" fill="none" stroke="#1565c0" stroke-width="2.5"/><path d="M140 72L156 38" stroke="#f2c230" stroke-width="6" stroke-linecap="round"/>`,
+loan:()=>CL(40,R_,"A")+CL(160,U_,"B")+AR(70,132,44)+`<path d="M130 70H70" stroke="#fff" stroke-width="2" stroke-dasharray="4"/>`+T(100,96,"LOAN",12),
+freetag:()=>`<path d="M52 55L72 30H148V80H72z" fill="#f2c230"/><circle cx="76" cy="55" r="5" fill="#2e7d32"/>`+T(114,64,"£0",28,"#17221a"),
+clause:()=>DOC+`<g transform="rotate(-14 110 60)"><rect x="72" y="44" width="76" height="30" rx="4" fill="#fff" stroke="#d33a2f" stroke-width="3"/>`+T(110,66,"£50M",20,"#d33a2f")+`</g>`,
+extend:()=>DOC+`<circle cx="148" cy="30" r="20" fill="#f2c230"/>`+T(148,37,"+2Y",16,"#17221a"),
+calendar:()=>CAL("JUNE","30",34),
+deadline:()=>CAL("DEADLINE","23:59",24),
+agent:()=>P(84,26,"#263238")+`<rect x="102" y="62" width="34" height="24" rx="3" fill="#8d6e63"/><path d="M112 62v-6h14v6" fill="none" stroke="#8d6e63" stroke-width="3"/><circle cx="144" cy="26" r="14" fill="#fff"/>`+T(144,33,"£?",14,"#17221a"),
+medical:()=>`<circle cx="100" cy="55" r="38" fill="#fff"/><path d="M100 34v42M79 55h42" stroke="#d33a2f" stroke-width="11"/>`,
+herewego:()=>`<rect x="34" y="24" width="132" height="62" rx="12" fill="#fff"/>`+T(100,52,"HERE WE GO",22,"#17221a")+T(100,72,"🚨 BREAKING 🚨",11,"#d33a2f"),
+deal:()=>`<path d="M26 66L92 58" stroke="${R_}" stroke-width="14" stroke-linecap="round"/><path d="M174 66L108 58" stroke="${U_}" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="58" r="12" fill="#f1c9a0"/>`+T(100,98,"DEAL DONE",14),
+bid:()=>CL(40,R_,"A")+CL(160,U_,"B")+AR(70,132,46)+T(100,36,"£30M?",16,"#f2c230"),
+youth:()=>P(76,34,R_)+B(96,70)+`<circle cx="142" cy="46" r="24" fill="#f2c230"/>`+T(142,54,"U18",18,"#17221a"),
+scout:()=>`<circle cx="78" cy="56" r="20" fill="#222"/><circle cx="122" cy="56" r="20" fill="#222"/><rect x="90" y="48" width="20" height="12" fill="#222"/><circle cx="78" cy="56" r="12" fill="#90caf9"/><circle cx="122" cy="56" r="12" fill="#90caf9"/>`,
+squad:()=>[[50,36,"1"],[100,36,"4"],[150,36,"7"],[50,80,"9"],[100,80,"10"],[150,80,"11"]].map((a,k)=>SH(a[0],a[1],a[2],k%2?U_:R_)).join(""),
+firstteam:()=>SH(100,50,"1",R_,2.2)+T(100,104,"FIRST TEAM",11),
+reserves:()=>`<rect x="46" y="66" width="108" height="8" rx="2" fill="#8d6e63"/>`+[70,100,130].map(x=>P(x,38,U_)).join("")+T(100,98,"RESERVES",11),
+chairman:()=>P(100,16,"#263238")+`<rect x="46" y="52" width="108" height="22" rx="3" fill="#8d6e63"/>`+T(100,94,"CHAIRMAN",13),
+stadium:()=>`<ellipse cx="100" cy="68" rx="66" ry="28" fill="#cfd8dc"/><ellipse cx="100" cy="64" rx="48" ry="16" fill="#2e7d32" stroke="#fff" stroke-width="2"/>`+T(100,28,"OWNER",16,"#f2c230"),
+clip:()=>P(78,26,"#263238")+`<rect x="106" y="22" width="40" height="62" rx="4" fill="#fff"/><path d="M114 40H138M114 52H138M114 64H130" stroke="#9aa5a0" stroke-width="3"/>`,
+bars:()=>[18,30,42,56,70].map((h,k)=>`<rect x="${42+k*24}" y="${94-h}" width="16" height="${h}" fill="#fff"/>`).join("")+T(100,22,"WAGE BILL",13,"#f2c230"),
+up:()=>`<path d="M100 12L144 58H116V98H84V58H56z" fill="#2e9e50" stroke="#fff" stroke-width="3"/>`,
+down:()=>`<path d="M100 98L144 52H116V12H84V52H56z" fill="#d33a2f" stroke="#fff" stroke-width="3"/>`,
+trophy:()=>`<path d="M78 16h44v26q0 24-22 28q-22-4-22-28z" fill="#f2c230"/><path d="M78 24H64q0 20 16 24M122 24h14q0 20-16 24" fill="none" stroke="#f2c230" stroke-width="4"/><rect x="93" y="70" width="14" height="12" fill="#f2c230"/><rect x="80" y="82" width="40" height="9" rx="2" fill="#a6842a"/>`
+});
+const W=(d,w=3,c="#fff")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const RC=(x,y,w,h,f,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const CN=(x,y)=>`<path d="M${x-6} ${y}L${x} ${y-14}L${x+6} ${y}z" fill="#ff9800"/>`;
+const BD=(a,b,s=24)=>RC(36,24,128,62,"#222",8)+T(100,50,a,14,"#f2c230")+T(100,76,b,s);
+const LG=m=>W("M100 12L88 56L96 98",16,"#f1c9a0")+m;
+Object.assign(S,{
+jog:()=>P(56,34,R_)+AR(76,130,52)+CN(40,92)+CN(100,92)+CN(160,92),
+bottle:()=>RC(84,26,32,64,"#4fc3f7",8)+RC(92,12,16,16,"#fff")+T(100,66,"H2O",13),
+stretch:()=>P(80,38,R_)+W("M82 62L118 82H150",5,R_)+W("M86 50L112 28"),
+sprint:()=>P(116,34,R_)+W("M20 40H72M10 56H66M24 72H74",3,"#ffffffaa"),
+battery:()=>RC(46,34,96,44,"#fff",6)+RC(142,46,10,20,"#fff",2)+RC(52,40,72,32,"#2e9e50"),
+road:()=>`<path d="M20 92L90 20H110L180 92z" fill="#455a64"/><path d="M100 90V24" stroke="#fff" stroke-width="2" stroke-dasharray="6"/>`+T(100,106,"10 KM",12),
+ladder:()=>[0,1,2,3,4].map(k=>`<rect x="${30+k*30}" y="44" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"/>`).join("")+C(42,56,4,R_)+C(102,56,4,R_)+C(132,56,4,R_),
+dumbbell:()=>RC(46,38,12,34,"#fff")+RC(58,45,14,20,"#ddd")+RC(72,53,56,4,"#ddd",2)+RC(128,45,14,20,"#ddd")+RC(142,38,12,34,"#fff"),
+triangle:()=>P(100,12,R_)+P(46,66,U_)+P(154,66,U_)+L("M92 34L60 60")+L("M72 84H128")+L("M140 60L108 34"),
+mini:()=>`<rect x="40" y="14" width="120" height="80" fill="none" stroke="#fff" stroke-width="2"/>`+[[70,40,R_],[100,62,R_],[80,78,R_],[130,36,U_],[142,60,U_],[120,80,U_]].map(a=>C(a[0],a[1],6,a[2])).join("")+B(105,52),
+target:()=>G+`<circle cx="80" cy="18" r="8" fill="none" stroke="#f2c230" stroke-width="2"/><circle cx="120" cy="18" r="8" fill="none" stroke="#f2c230" stroke-width="2"/>`+P(100,72,R_)+B(100,66)+L("M98 64L82 24"),
+preseason:()=>CAL("PRE-SEASON","JUL",32),
+stopwatch:()=>C(100,60,34,"#fff")+RC(92,14,16,10,"#fff")+W("M100 60V40",3,"#17221a")+W("M100 60L116 68",3,"#d33a2f"),
+cones:()=>G+CN(50,84)+CN(100,84)+CN(150,84)+B(100,62),
+glove:()=>RC(66,50,68,44,"#ffd54f",10)+[0,1,2,3].map(k=>RC(68+k*16,k%3?16:24,12,40,"#ffd54f",6)).join("")+RC(50,58,18,26,"#ffd54f",8),
+hamstring:()=>LG(C(104,36,7,R_)),
+strain:()=>LG(W("M82 40l16 8M80 52l16 8",4)),
+cramp:()=>LG(W("M112 24l-10 12 12 8-10 14",3,"#d33a2f")),
+zzz:()=>C(80,55,34,"#f2c230")+C(94,48,30,"#2e7d32")+T(140,46,"Z",24)+T(158,28,"z",18),
+tub:()=>RC(40,50,120,40,"#e0f7fa",10)+RC(60,36,18,18,"#b3e5fc")+RC(86,30,18,18,"#b3e5fc")+RC(112,38,18,18,"#b3e5fc")+T(100,78,"ICE",14,"#0277bd"),
+crutch:()=>W("M64 16L84 98",5,"#8d6e63")+W("M136 16L116 98",5,"#8d6e63")+W("M58 44H92",7,"#8d6e63")+W("M108 44H142",7,"#8d6e63"),
+check:()=>C(100,55,38,"#2e9e50")+W("M80 56L96 72L124 40",9),
+pulse:()=>W("M10 56H62L74 24L90 88L102 40L110 56H190",3.5)+T(100,104,"MATCH FIT",10),
+stretcher:()=>RC(30,58,140,8,"#fff")+C(56,52,6,"#f1c9a0")+RC(62,50,56,10,R_,4)+RC(146,18,24,24,"#fff",4)+W("M158 22v16M150 30h16",3,"#d33a2f")+C(50,78,5,"#222")+C(150,78,5,"#222"),
+foul:()=>P(70,30,U_)+`<g transform="rotate(80 130 55)">${P(130,36,R_)}</g>`+B(100,88),
+hand:()=>B(100,72)+W("M56 20L94 64",12,"#f1c9a0")+T(100,102,"HANDBALL",11),
+adv:()=>P(50,26,"#222")+W("M56 42L96 36",4,"#222")+AR(100,150,62)+T(100,102,"ADVANTAGE",11),
+indirect:()=>P(100,34,"#222")+W("M106 46L114 8",4,"#222")+T(100,102,"INDIRECT",12),
+throwin:()=>W("M24 8V102")+P(48,50,R_)+B(48,26)+W("M44 52L42 30M54 52L54 30",3,R_)+P(112,60,U_),
+goalkick:()=>`<rect x="56" y="6" width="88" height="44" fill="none" stroke="#fff" stroke-width="2"/><rect x="78" y="6" width="44" height="18" fill="none" stroke="#fff" stroke-width="2"/>`+B(100,34)+P(100,64,R_)+L("M100 32L152 14"),
+corner:()=>W("M24 98V52",2.5)+`<path d="M24 52l16 7-16 7z" fill="#f2c230"/><path d="M26 82A16 16 0 0 1 42 98" fill="none" stroke="#fff"/>`+B(44,92)+L("M48 90Q100 10 150 40")+P(150,50,R_),
+kickoff:()=>`<circle cx="100" cy="55" r="30" fill="none" stroke="#fff" stroke-width="2"/><path d="M100 0V110" stroke="#fff"/>`+B(100,55)+P(80,52,R_)+P(120,52,U_),
+ft:()=>BD("FULL TIME","2 – 1"),
+et:()=>BD("EXTRA TIME","+30:00"),
+shootout:()=>[["✓","#2e9e50"],["✗","#d33a2f"],["✓","#2e9e50"],["✓","#2e9e50"],["✗","#d33a2f"]].map((a,k)=>C(30+k*35,55,15,a[1])+T(30+k*35,62,a[0],20)).join(""),
+yy:()=>RC(52,28,40,58,"#fdd835",4)+RC(108,28,40,58,"#fdd835",4)+T(72,66,"1",30,"#17221a")+T(128,66,"2",30,"#17221a"),
+dissent:()=>P(70,30,R_)+W("M60 50L44 36M80 50L96 36",4,R_)+P(136,30,"#222")+T(100,20,"?!",22,"#f2c230"),
+dive:()=>`<g transform="rotate(-70 90 56)">${P(90,40,R_)}</g>`+B(132,84)+P(146,32,U_)+T(60,104,"DIVE",12),
+waste:()=>P(52,38,R_)+B(68,62)+C(138,52,26,"#fff")+W("M138 52V36",3,"#17221a")+W("M138 52L152 58",3,"#d33a2f"),
+slide:()=>`<g transform="rotate(-80 80 70)">${P(80,50,R_)}</g>`+B(124,84)+W("M24 94H108",3,"#ffffffaa"),
+danger:()=>`<path d="M100 12L152 96H48z" fill="#f2c230"/>`+T(100,86,"!",52,"#17221a"),
+trap:()=>`<path d="M0 44H200" stroke="#f2c230" stroke-width="2" stroke-dasharray="5"/>`+[50,90,130,170].map(x=>P(x,52,U_)+W(`M${x} 90V76`)).join(""),
+onside:()=>`<path d="M0 40H200" stroke="#f2c230" stroke-width="2" stroke-dasharray="5"/>`+P(130,16,U_)+P(76,54,R_)+C(158,80,16,"#2e9e50")+W("M150 80l6 6 12-14",4),
+glt:()=>`<path d="M10 70H190" stroke="#fff" stroke-width="3"/>`+RC(10,70,180,26,"#ffffff22",0)+B(100,78)+T(100,40,"GOAL",30,"#f2c230"),
+monitor:()=>RC(46,14,108,70,"#222",6)+RC(52,20,96,58,"#37474f")+T(100,60,"VAR",28,"#f2c230")+RC(92,84,16,10,"#222")+RC(78,94,44,6,"#222",2),
+nogoal:()=>G+B(100,18)+W("M82 8L118 30M118 8L82 30",4,"#d33a2f")+T(100,70,"NO GOAL",18),
+whistle:()=>C(90,62,26,"#cfd8dc")+RC(100,40,56,22,"#cfd8dc",6)+C(90,62,8,"#2e7d32")+W("M162 28l14-8M164 44h18M162 60l14 8",3,"#f2c230"),
+touch:()=>W("M26 8V102")+P(50,28,R_)+B(64,54)+W("M48 66V92")+`<path d="M41 92l7 12 7-12z" fill="#fff"/>`,
+tech:()=>`<rect x="50" y="18" width="100" height="70" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6"/>`+P(100,34,"#263238")+T(100,104,"TECHNICAL AREA",9)
+});
+S.clock45=()=>S.clock().replace("90+4","45+4");
+const svg=k=>`<svg viewBox="0 0 200 110" role="img" aria-label="장면 그림"><rect width="200" height="110" fill="#2e7d32"/><path d="M0 55H200" stroke="#ffffff55"/>${S[k]()}</svg>`;
+const $=s=>document.querySelector(s);
+let K={};try{K=JSON.parse(localStorage.getItem("fe-known")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("fe-known",JSON.stringify(K))}catch(e){}};
+let tab="card",cat="all",i=0,flip=false,q=null;
+const ORD=(()=>{const a=D.map((_,n)=>n);for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a})();
+const pool=()=>ORD.map(n=>({d:D[n],n})).filter(x=>cat=="all"||x.d[0]==cat);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let V=[];const loadV=()=>{try{V=speechSynthesis.getVoices()||[]}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+const msg=t=>{const e=$("#sm");if(e)e.textContent=t};
+const say=t=>{
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){msg("이 기기·앱에서는 음성 재생을 지원하지 않아요. 브라우저(Chrome, Safari)에서 열어 보세요.");return}
+ try{
+  const ss=speechSynthesis;msg("");ss.cancel();if(ss.resume)ss.resume();
+  const u=new SpeechSynthesisUtterance(t);loadV();
+  const v=V.find(x=>/^en[-_]US/i.test(x.lang))||V.find(x=>/^en/i.test(x.lang));
+  if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";
+  u.rate=.9;let st=false;u.onstart=()=>{st=true};
+  u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")msg("재생에 실패했어요("+e.error+"). 기기 음량·무음 모드를 확인해 주세요.")};
+  ss.speak(u);
+  setTimeout(()=>{if(!st&&!ss.speaking)msg("소리가 나지 않으면 무음 모드와 음량을 확인하거나, 브라우저에서 열어 보세요.")},1800);
+ }catch(e){msg("음성 재생 중 오류가 발생했어요.")}
+};
+const BL=n=>{const d=D[n],p=d[1].replace(/[!?….,]+$/,"").trim(),e=d[3],k=e.toLowerCase().indexOf(p.toLowerCase());return k<0?null:e.slice(0,k)+"_____"+e.slice(k+p.length)};
+function mkQ(t){const ms=t=="all"?[0,1,2,3]:[+t];let p=sh(pool());if(t==2)p=p.filter(e=>BL(e.n));const L=p.slice(0,10).map((e,k)=>{let m=ms[k%ms.length];if(m==2&&!BL(e.n))m=0;return{n:e.n,m,o:sh([e.n,...sh(D.map((_,n)=>n).filter(n=>n!=e.n)).slice(0,3)])}});return{k:0,s:0,sel:null,wr:[],L}}
+function card_(){
+ const p=pool();i=(i+p.length)%p.length;const n=p[i].n,d=D[n];
+ const front=`<h2 class="en">${d[1]}</h2><p class="mu">카드를 눌러 뜻 보기</p>`;
+ const back=`<h2 class="en">${d[1]}</h2><p><b>${d[2]}</b></p><p class="ex">${d[3]}</p><p class="tip">${d[5]}</p>`;
+ return `<div class="card" onclick="flip=!flip;R()">${svg(d[4])}${flip?back:front}</div>
+ <div class="nav"><button onclick="go(-1)" aria-label="이전">◀</button><button onclick="say(D[${n}][1])">🔊 듣기</button><button class="${K[n]?"on":""}" onclick="mark(${n})">${K[n]?"✓ 외움":"외웠어요"}</button><button onclick="go(1)" aria-label="다음">▶</button></div>
+ <p class="mu" style="text-align:center">${i+1} / ${p.length}</p>`}
+function quiz(){
+ if(!q)return `<div class="card"><h2>퀴즈</h2><p class="mu">유형을 고르세요. 최대 10문제입니다.</p><button class="pri" onclick="start('all')">섞어서 풀기</button><button class="opt" onclick="start(0)">영어 → 뜻 고르기</button><button class="opt" onclick="start(1)">뜻 → 영어 고르기</button><button class="opt" onclick="start(2)">빈칸 채우기</button><button class="opt" onclick="start(3)">듣기</button></div>`;
+ if(q.k>=q.L.length)return `<div class="card"><h2>${q.s} / ${q.L.length} 정답</h2>${q.wr.length?`<p class="mu">틀린 표현</p>`+q.wr.map(n=>`<div class="li" onclick="open_(${n})"><b>${D[n][1]}</b><span>${D[n][2]}</span></div>`).join(""):`<p>모두 맞혔어요!</p>`}<button class="pri" onclick="q=null;R()">다시 풀기</button></div>`;
+ const Q=q.L[q.k],d=D[Q.n],done=q.sel!==null,m=Q.m;const top=m==3?`<button class="pri" onclick="say(D[${Q.n}][1])">🔊 다시 듣기</button>`:svg(d[4]);const h=m==0?`<h2 class="en">${d[1]}</h2>`:m==1?`<h2>${d[2]}</h2>`:m==2?`<p class="ex">${BL(Q.n)}</p><p class="mu">뜻: ${d[2]}</p>`:`<p class="mu">들려준 표현의 뜻을 고르세요</p>`;
+ return `<div class="card">${top}<p class="mu">${q.k+1} / ${q.L.length}</p>${h}${Q.o.map(n=>`<button class="opt${done?(n==Q.n?" ok":n==q.sel?" no":""):""}" ${done?"disabled":""} onclick="ans(${n})">${m==1||m==2?D[n][1]:D[n][2]}</button>`).join("")}${done?`${m==3?svg(d[4]):""}<p><b>${d[1]}</b></p><p class="ex">${d[3]}</p><button class="pri" onclick="nx()">다음</button>`:""}</div>`}
+function list(){return `<div class="card">${pool().sort((a,b)=>a.n-b.n).map(e=>`<div class="li" onclick="open_(${e.n})"><b>${K[e.n]?"✓ ":""}${e.d[1]}</b><span class="mu">${e.d[2]}</span></div>`).join("")}</div>`}
+function ans(n){const Q=q.L[q.k];q.sel=n;if(n!=Q.n){q.wr.push(Q.n);delete K[Q.n];save()}else q.s++;R()}
+function start(t){q=mkQ(t);R();auto()}
+function nx(){q.k++;q.sel=null;R();auto()}
+function auto(){if(q&&q.k<q.L.length&&q.L[q.k].m==3)say(D[q.L[q.k].n][1])}
+function go(s){i+=s;flip=false;R()}
+function mark(n){K[n]?delete K[n]:K[n]=1;save();R()}
+function open_(n){tab="card";const p=pool();const k=p.findIndex(x=>x.n==n);if(k<0){cat="all"}i=pool().findIndex(x=>x.n==n);flip=true;R()}
+const DL=[
+["훈련장 지시",[["a","Keep your shape and press high!","대형을 유지하고 높게 압박해!"],["m","Man on! Switch the play!","뒤에 상대 붙었어! 반대편으로 전환해!"],["a","Good. Now track back, quickly!","좋아. 이제 빨리 수비로 복귀해!"],["m","Got it, coach. I’m tracking back.","알겠습니다, 코치님. 복귀하고 있어요."]]],
+["중계 부스",[["a","He’s through on goal… and he shoots!","골키퍼와 1대 1… 슈팅!"],["m","What a save! The keeper gets a hand to it.","엄청난 선방! 골키퍼가 손을 갖다 댓어요."],["a","Corner kick. Whipped in a cross from the right.","코너킥. 오른쪽에서 날카로운 크로스."],["m","The defender heads it clear.","수비수가 헤딩으로 걷어냅니다."]]],
+["심판과 선수",[["a","That was a foul. I’m showing you a yellow card.","파울이야. 옐로카드를 주겠네."],["m","Referee, it was a clean sliding tackle!","심판님, 깨끗한 슬라이딩 태클이었어요!"],["a","Dissent is another yellow. Be careful.","항의하면 또 옐로야. 조심해."],["m","Sorry, I will stay calm.","죄송합니다, 침착할게요."]]],
+["이적 시장 뉴스",[["a","Is the transfer window still open?","이적 시장이 아직 열려 있나요?"],["m","Deadline day is tonight. He passed his medical.","오늘 밤이 마감일이에요. 메디컬 테스트를 통과했어요."],["a","So the deal is done?","그럼 계약이 성사된 거예요?"],["m","Yes, here we go! It will be official soon.","네, 확정이에요! 곧 공식 발표가 나올 거예요."]]],
+["감독 기자회견",[["a","How is your squad today?","오늘 선수단 상태는 어떤가요?"],["m","Two players are in rehab after their injuries.","두 명이 부상 후 재활 중입니다."],["a","Any news on the captain’s hamstring?","주장의 햄스트링은 어떤가요?"],["m","He will be fully fit next week.","다음 주면 완전히 회복할 겁니다."]]],
+["포지션 소개",[["a","Which position do you play?","어떤 포지션을 뛰어요?"],["m","I’m a box-to-box midfielder.","저는 박스 투 박스 미드필더예요."],["a","Do you take the free kicks?","프리킥도 차나요?"],["m","No, our striker takes the free kick.","아니요, 우리 스트라이커가 챁니다."]]],
+["경기 후 인터뷰",[["a","Congratulations on the clean sheet!","무실점 경기 축하드려요!"],["m","Thanks. We kept our shape all game.","감사합니다. 경기 내내 대형을 유지했어요."],["a","Who is your man of the match?","경기 최우수선수는 누구인가요?"],["m","Our goalkeeper made a great save.","우리 골키퍼가 멋진 선방을 했어요."]]],
+["관중석 대화",[["a","Penalty awarded! Was that a dive?","페널티킥이래! 다이빙 아냐?"],["m","No, he goes down in the box after a foul.","아니야, 파울을 당해서 박스 안에서 넘어진 거야."],["a","VAR is checking. Hold your breath!","VAR이 확인 중이야. 숭죽이고 보자!"],["m","I hope it is not a disallowed goal.","취소된 골이 아니길 바라."]]],
+["훈련 후 회복",[["a","How is your recovery going?","회복은 어때요?"],["m","I took an ice bath after the training session.","훈련 후에 아이스 배스를 했어요."],["a","Any cramp today?","오늘 쥐 났어요?"],["m","A little, but I have good stamina.","조금요, 그래도 체력은 좋아요."]]],
+["더비 날 팬들",[["a","It’s derby day! Are you ready?","더비 날이야! 준비됐어?"],["m","Yes! I have a season ticket in the away end.","응! 원정 팬석 시즌권이 있어."],["a","Let’s start a chant when they kick off!","킥오프할 때 응원가를 시작하자!"],["m","Come on you boys!","힘내라, 얀들아!"]]]
+];
+let sp={m:"dlg",d:null,s:0,sc:[],hint:false,res:null,i:0,ex:0};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nw=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").split(" ").filter(Boolean);
+function score(a,b){const x=nw(a),y=nw(b),m=x.length,n=y.length,t=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)t[i][j]=x[i-1]==y[j-1]?t[i-1][j-1]+1:Math.max(t[i-1][j],t[i][j-1]);return m?Math.round(100*t[m][n]/m):0}
+function listen(cb){
+ if(!SR){msg("이 기기·앱에서는 음성 인식을 지원하지 않아요. 입력칸에 직접 써 보거나 Chrome·Safari에서 열어 보세요.");return}
+ try{speechSynthesis.cancel()}catch(e){}
+ const r=new SR();r.lang="en-US";r.maxAlternatives=1;msg("듣는 중… 영어로 말해 보세요");
+ r.onresult=e=>{msg("");cb(e.results[0][0].transcript)};
+ r.onerror=e=>msg(e.error=="not-allowed"||e.error=="service-not-allowed"?"이 페이지에서는 마이크 사용이 막혀 있어요. 입력칸을 누르고 키보드의 🎤(음성 입력)로 말하거나, 설치형 앱을 사용해 보세요.":"인식에 실패했어요("+e.error+"). 마이크 권한을 확인하거나 직접 입력해 보세요.");
+ r.onend=()=>{if($("#sm").textContent.startsWith("듣는"))msg("")};
+ r.start()}
+const LS=()=>DL[sp.d][1];
+const TG=()=>{const d=pool()[sp.i].d;return sp.ex?d[3].replace(/[“”]/g,""):d[1]};
+const setR=(t,tg)=>{sp.res={t,sc:score(tg,t)};R()};
+const IN=f=>`<input id="ti" class="ti" placeholder="입력 또는 키보드 🎤로 말하기" autocomplete="off" autocapitalize="off"><button class="opt" onclick="${f}()">입력 확인</button>`;
+const bub=l=>`<div class="bub ${l[0]}">${l[1]}<div class="mu">${l[2]}</div></div>`;
+const resH=(tg,ex)=>`<div class="card"><div class="sc">${sp.res.sc}점</div><p class="mu">내 답: ${esc(sp.res.t)}</p><p>${sp.res.sc>=80?"좋아요! 거의 정확해요.":sp.res.sc>=50?"괜찮아요. 한 번 더 해 볼까요?":"다시 들어 보고 따라 해 보세요."}</p><p class="ex">${tg}</p><button class="opt" onclick="say(${ex})">🔊 모범 발음 듣기</button></div>`;
+function startD(k){sp.d=k;sp.s=0;sp.sc=[];sp.hint=false;sp.res=null;R();autoD()}
+function autoD(){const l=sp.d!==null&&LS()[sp.s];if(l&&l[0]=="a")say(l[1])}
+function nxD(){if(sp.res)sp.sc.push(sp.res.sc);sp.s++;sp.res=null;sp.hint=false;R();autoD()}
+function micD(){listen(t=>setR(t,LS()[sp.s][1]))}
+function chkD(){const t=$("#ti").value.trim();if(t)setR(t,LS()[sp.s][1])}
+function micS(){listen(t=>setR(t,TG()))}
+function chkS(){const t=$("#ti").value.trim();if(t)setR(t,TG())}
+function dlg(){
+ if(sp.d===null)return `<div class="card"><h2>대화 연습</h2><p class="mu">장면을 고르세요. 상대가 말하면 내 차례에 영어로 답해 보세요.</p>${DL.map((x,k)=>`<button class="opt" onclick="startD(${k})">${x[0]}</button>`).join("")}</div>`;
+ const ls=LS(),s=sp.s;let h=`<div class="card"><p class="mu">${DL[sp.d][0]} · ${Math.min(s+1,ls.length)} / ${ls.length}</p>`;
+ for(let k=0;k<s;k++)h+=bub(ls[k]);
+ if(s>=ls.length){const a=sp.sc.length?Math.round(sp.sc.reduce((x,y)=>x+y,0)/sp.sc.length):0;return h+`<h2>평균 ${a}점</h2><button class="pri" onclick="startD(${sp.d})">다시 해 보기</button><button class="opt" onclick="sp.d=null;R()">다른 대화 고르기</button></div>`}
+ const l=ls[s];
+ if(l[0]=="a")return h+bub(l)+`<button class="opt" onclick="say(LS()[sp.s][1])">🔊 다시 듣기</button><button class="pri" onclick="nxD()">다음</button></div>`;
+ h+=`<div class="bub m"><div class="mu">내 차례</div><b>${l[2]}</b></div><button class="opt" onclick="sp.hint=!sp.hint;R()">${sp.hint?l[1]:"힌트 보기"}</button>`;
+ if(!sp.res)return h+`<button class="pri" onclick="micD()">🎤 말하기</button>`+IN("chkD")+`</div>`;
+ return h+`</div>`+resH(l[1],"LS()[sp.s][1]")+`<button class="pri" onclick="nxD()">다음</button>`}
+function shadow(){
+ const p=pool();sp.i=((sp.i%p.length)+p.length)%p.length;const d=p[sp.i].d;
+ return `<div class="row"><button class="chip${sp.ex?"":" on"}" onclick="sp.ex=0;sp.res=null;R()">표현</button><button class="chip${sp.ex?" on":""}" onclick="sp.ex=1;sp.res=null;R()">예문</button></div><div class="card">${svg(d[4])}<h2 class="en">${TG()}</h2><p class="mu">${d[2]}</p><button class="opt" onclick="say(TG())">🔊 듣기</button>${sp.res?"":`<button class="pri" onclick="micS()">🎤 따라 말하기</button>`+IN("chkS")}</div>${sp.res?resH(TG(),"TG()")+`<button class="pri" onclick="sp.res=null;R()">다시 말하기</button>`:""}<div class="nav"><button onclick="sp.i--;sp.res=null;R()" aria-label="이전">◀</button><button onclick="sp.i++;sp.res=null;R()" aria-label="다음">▶</button></div><p class="mu" style="text-align:center">${sp.i+1} / ${p.length}</p>`}
+function speak_(){return `<div class="row"><button class="chip${sp.m=="dlg"?" on":""}" onclick="sp.m='dlg';sp.res=null;R()">대화 연습</button><button class="chip${sp.m=="sh"?" on":""}" onclick="sp.m='sh';sp.res=null;R()">따라 말하기</button></div>`+(sp.m=="dlg"?dlg():shadow())}
+function R(){
+ const p=pool();$("#pg").textContent=`외운 표현 ${p.filter(x=>K[x.n]).length} / ${p.length}`;
+ $("#cats").innerHTML=Object.keys(CAT).map(k=>`<button class="chip${cat==k?" on":""}" onclick="cat='${k}';i=0;sp.i=0;sp.res=null;flip=false;q=null;R()">${CAT[k]}</button>`).join("");
+ $("#tabs").innerHTML=[["card","암기"],["quiz","퀴즈"],["list","목록"],["talk","말하기"]].map(t=>`<button class="tab${tab==t[0]?" on":""}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join("");
+ $("#v").innerHTML=tab=="card"?card_():tab=="quiz"?quiz():tab=="list"?list():speak_();
+}
+R();
+</script>
+</body>
+</html>
