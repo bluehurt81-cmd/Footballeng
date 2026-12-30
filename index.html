@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Football English</title>
-<meta name="claude:search" content="축구 영어 학습 앱. 선수·감독·코치의 훈련 표현, 중계 표현, 팬 표현, 포지션·규칙·훈련·이적 용어 178개를 장면 그림과 함께 암기 카드, 뜻 고르기·빈칸 채우기·듣기 퀴즈로 공부하고, 대화 역할 연습과 따라 말하기로 말하기도 연습한다. 초록 잔디 위 전광판 느낌의 모바일 학습 도구이며 영어 플래시카드 앱과 비슷하다.">
+<meta name="claude:search" content="축구 영어 학습 앱. 선수·감독·코치의 훈련 표현, 중계 표현, 팬 표현, 포지션·규칙·훈련·이적 용어 178개를 장면 그림과 함께 암기 카드, 뜻 고르기·빈칸 채우기·듣기 퀴즈로 공부하고, 대화 역할 연습과 따라 말하기, 상황 말하기로 말하기도 연습하고 출석·학습·퀴즈 점수를 모아 이름을 정해 다른 사람과 순위를 비교한다. 초록 잔디 위 전광판 느낌의 모바일 학습 도구이며 영어 플래시카드 앱과 비슷하다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
@@ -354,7 +354,7 @@ S.clock45=()=>S.clock().replace("90+4","45+4");
 const svg=k=>`<svg viewBox="0 0 200 110" role="img" aria-label="장면 그림"><rect width="200" height="110" fill="#2e7d32"/><path d="M0 55H200" stroke="#ffffff55"/>${S[k]()}</svg>`;
 const $=s=>document.querySelector(s);
 let K={};try{K=JSON.parse(localStorage.getItem("fe-known")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("fe-known",JSON.stringify(K))}catch(e){}};
+const save=()=>{try{localStorage.setItem("fe-known",JSON.stringify(K))}catch(e){}if(window.syncSoon)syncSoon()};
 let tab="card",cat="all",i=0,flip=false,q=null;
 const ORD=(()=>{const a=D.map((_,n)=>n);for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a})();
 const pool=()=>ORD.map(n=>({d:D[n],n})).filter(x=>cat=="all"||x.d[0]==cat);
@@ -376,7 +376,7 @@ const say=t=>{
  }catch(e){msg("음성 재생 중 오류가 발생했어요.")}
 };
 const BL=n=>{const d=D[n],p=d[1].replace(/[!?….,]+$/,"").trim(),e=d[3],k=e.toLowerCase().indexOf(p.toLowerCase());return k<0?null:e.slice(0,k)+"_____"+e.slice(k+p.length)};
-function mkQ(t){const ms=t=="all"?[0,1,2,3]:[+t];let p=sh(pool());if(t==2)p=p.filter(e=>BL(e.n));const L=p.slice(0,10).map((e,k)=>{let m=ms[k%ms.length];if(m==2&&!BL(e.n))m=0;return{n:e.n,m,o:sh([e.n,...sh(D.map((_,n)=>n).filter(n=>n!=e.n)).slice(0,3)])}});return{k:0,s:0,sel:null,wr:[],L}}
+function mkQ(t){const ms=t=="all"?[0,1,2,3,4]:[+t];let p=sh(pool());if(t==2)p=p.filter(e=>BL(e.n));const L=p.slice(0,10).map((e,k)=>{let m=ms[k%ms.length];if(m==2&&!BL(e.n))m=0;return{n:e.n,m,o:sh([e.n,...sh(D.map((_,n)=>n).filter(n=>n!=e.n&&(m!=4||D[n][0]==D[e.n][0]))).slice(0,3)])}});return{k:0,s:0,sel:null,wr:[],L}}
 function card_(){
  const p=pool();i=(i+p.length)%p.length;const n=p[i].n,d=D[n];
  const front=`<h2 class="en">${d[1]}</h2><p class="mu">카드를 눌러 뜻 보기</p>`;
@@ -385,14 +385,14 @@ function card_(){
  <div class="nav"><button onclick="go(-1)" aria-label="이전">◀</button><button onclick="say(D[${n}][1])">🔊 듣기</button><button class="${K[n]?"on":""}" onclick="mark(${n})">${K[n]?"✓ 외움":"외웠어요"}</button><button onclick="go(1)" aria-label="다음">▶</button></div>
  <p class="mu" style="text-align:center">${i+1} / ${p.length}</p>`}
 function quiz(){
- if(!q)return `<div class="card"><h2>퀴즈</h2><p class="mu">유형을 고르세요. 최대 10문제입니다.</p><button class="pri" onclick="start('all')">섞어서 풀기</button><button class="opt" onclick="start(0)">영어 → 뜻 고르기</button><button class="opt" onclick="start(1)">뜻 → 영어 고르기</button><button class="opt" onclick="start(2)">빈칸 채우기</button><button class="opt" onclick="start(3)">듣기</button></div>`;
+ if(!q)return `<div class="card"><h2>퀴즈</h2><p class="mu">유형을 고르세요. 최대 10문제입니다.</p><button class="pri" onclick="start('all')">섞어서 풀기</button><button class="opt" onclick="start(0)">영어 → 뜻 고르기</button><button class="opt" onclick="start(1)">뜻 → 영어 고르기</button><button class="opt" onclick="start(2)">빈칸 채우기</button><button class="opt" onclick="start(4)">상황 → 표현 고르기</button><button class="opt" onclick="start(3)">듣기</button></div>`;
  if(q.k>=q.L.length)return `<div class="card"><h2>${q.s} / ${q.L.length} 정답</h2>${q.wr.length?`<p class="mu">틀린 표현</p>`+q.wr.map(n=>`<div class="li" onclick="open_(${n})"><b>${D[n][1]}</b><span>${D[n][2]}</span></div>`).join(""):`<p>모두 맞혔어요!</p>`}<button class="pri" onclick="q=null;R()">다시 풀기</button></div>`;
- const Q=q.L[q.k],d=D[Q.n],done=q.sel!==null,m=Q.m;const top=m==3?`<button class="pri" onclick="say(D[${Q.n}][1])">🔊 다시 듣기</button>`:svg(d[4]);const h=m==0?`<h2 class="en">${d[1]}</h2>`:m==1?`<h2>${d[2]}</h2>`:m==2?`<p class="ex">${BL(Q.n)}</p><p class="mu">뜻: ${d[2]}</p>`:`<p class="mu">들려준 표현의 뜻을 고르세요</p>`;
- return `<div class="card">${top}<p class="mu">${q.k+1} / ${q.L.length}</p>${h}${Q.o.map(n=>`<button class="opt${done?(n==Q.n?" ok":n==q.sel?" no":""):""}" ${done?"disabled":""} onclick="ans(${n})">${m==1||m==2?D[n][1]:D[n][2]}</button>`).join("")}${done?`${m==3?svg(d[4]):""}<p><b>${d[1]}</b></p><p class="ex">${d[3]}</p><button class="pri" onclick="nx()">다음</button>`:""}</div>`}
+ const Q=q.L[q.k],d=D[Q.n],done=q.sel!==null,m=Q.m;const top=m==3?`<button class="pri" onclick="say(D[${Q.n}][1])">🔊 다시 듣기</button>`:m==4?`<p class="ex">${SIT[Q.n]}</p>`:svg(d[4]);const h=m==4?`<p class="mu">이럴 때 쓰는 영어 표현은?</p>`:m==0?`<h2 class="en">${d[1]}</h2>`:m==1?`<h2>${d[2]}</h2>`:m==2?`<p class="ex">${BL(Q.n)}</p><p class="mu">뜻: ${d[2]}</p>`:`<p class="mu">들려준 표현의 뜻을 고르세요</p>`;
+ return `<div class="card">${top}<p class="mu">${q.k+1} / ${q.L.length}</p>${h}${Q.o.map(n=>`<button class="opt${done?(n==Q.n?" ok":n==q.sel?" no":""):""}" ${done?"disabled":""} onclick="ans(${n})">${m==1||m==2||m==4?D[n][1]:D[n][2]}</button>`).join("")}${done?`${m>=3?svg(d[4]):""}<p><b>${d[1]}</b></p><p class="ex">${d[3]}</p><button class="pri" onclick="nx()">다음</button>`:""}</div>`}
 function list(){return `<div class="card">${pool().sort((a,b)=>a.n-b.n).map(e=>`<div class="li" onclick="open_(${e.n})"><b>${K[e.n]?"✓ ":""}${e.d[1]}</b><span class="mu">${e.d[2]}</span></div>`).join("")}</div>`}
-function ans(n){const Q=q.L[q.k];q.sel=n;if(n!=Q.n){q.wr.push(Q.n);delete K[Q.n];save()}else q.s++;R()}
+function ans(n){const Q=q.L[q.k];q.sel=n;if(n!=Q.n){q.wr.push(Q.n);delete K[Q.n];save()}else{q.s++;PG.quizOk++;saveP()}R()}
 function start(t){q=mkQ(t);R();auto()}
-function nx(){q.k++;q.sel=null;R();auto()}
+function nx(){q.k++;q.sel=null;if(q.k>=q.L.length&&q.s==q.L.length&&q.L.length>=5){PG.perfect++;saveP()}R();auto()}
 function auto(){if(q&&q.k<q.L.length&&q.L[q.k].m==3)say(D[q.L[q.k].n][1])}
 function go(s){i+=s;flip=false;R()}
 function mark(n){K[n]?delete K[n]:K[n]=1;save();R()}
@@ -443,6 +443,52 @@ const DL=[
 ["이적 뉴스 토크",[["a","The club made a bid for their new signing.","구단이 새 영입 선수에게 제안을 넣었어."],["m","What about his release clause?","방출 조항은 어떻게 됐어?"],["a","The owner will pay it. Deal done, I think.","구단주가 낼 거야. 계약 성사인 것 같아."],["m","Great news for the fans!","팬들에게 정말 좋은 소식이야!"]]],
 ["계약 연장과 임대",[["a","Did the captain sign a contract extension?","주장이 계약 연장에 서명했어?"],["m","Yes, three more years. The owner is happy.","응, 3년 더. 구단주가 기뻐해."],["a","And the young striker?","그럼 젊은 스트라이커는?"],["m","He goes out on loan to get more minutes.","더 많이 뛰려고 임대를 가."]]]
 ];
+const SIT=["동료 뒤로 상대가 붙었을 때 외친다","한쪽에 몰린 공을 반대편으로 돌리라고 지시할 때","수비 라인을 앞으로 올리라고 할 때","공을 뺏긴 뒤 빨리 수비로 돌아가라고 할 때","코너킥 수비에서 맡은 선수를 막으라고 할 때","대형이 무너지지 않게 유지하라고 할 때","원형으로 패스하는 좁은 공간 훈련을 말할 때","주변에 상대가 없어서 여유 있다고 알릴 때","후보 선수에게 곧 경기에 들어간다고 알릴 때","헤딩 경합 뒤 흘러나온 공을 잡으라고 할 때","중계: 공격수가 골키퍼와 단둘이 만났을 때","중계: 측면에서 날카로운 크로스가 올라올 때","중계: 골키퍼가 슈팅을 멋지게 막았을 때","중계: 슈팅이 골대에 맞고 튕겨 나왔을 때","중계: 부심이 깃발을 들어 오프사이드를 알릴 때","중계: 심판이 페널티킥을 선언했을 때","중계: 선수가 경고 카드를 받았을 때","중계: 선수가 퇴장당했을 때","중계: 정규 시간 뒤 더 뛰는 시간을 말할 때","중계: 프리킥이 수비벽을 넘어 휘어 들어갈 때","우리 팀이 골을 넣어 환호할 때","골이 골문 위쪽 구석에 꽂혔을 때","한 골도 내주지 않고 이겼을 때","한 선수가 한 경기에 세 골을 넣었을 때","이기던 팀이 전원 수비로 내려앉았을 때","수비수가 실수로 우리 골문에 공을 넣었을 때","같은 지역 라이벌 팀과 붙는 날일 때","경기에서 가장 잘한 선수를 말할 때","말도 안 되는 판정에 심판에게 항의할 때","하위권 팀들이 살아남으려 싸울 때","상대에게 바짝 붙어 막으라고 할 때","공을 받으러 뒤쪽으로 내려오라고 할 때","선수 간격을 좁게 유지하라고 할 때","옆에 있는 동료에게 횡패스를 하라고 할 때","코너킥을 짧게 연결하자고 할 때","수비 라인을 지금 위치에 유지하라고 할 때","상대 진영 높은 곳에서 압박하라고 할 때","동료 바깥으로 돌아 올라가며 공격에 가담할 때","동료가 압박하러 나갈 때 뒤를 막아주라고 할 때","내가 안 건드리니 동료가 처리하라고 외칠 때","골키퍼가 공을 잡겠다고 외칠 때","몸풀기 훈련 프로그램을 말할 때","급할 것 없으니 천천히 하라고 할 때","망설이지 말고 슈팅하라고 할 때","중계: 선수가 공을 부드럽게 잡아 놓을 때","중계: 수비수 두 명을 연달아 제칠 때","중계: 침착하게 골문 구석으로 밀어 넣었을 때","중계: 슈팅이 골대 옆으로 빗나갈 때","중계: 슈팅이 크로스바 위로 높이 뜰 때","중계: 수비수가 헤딩으로 위험을 걷어낼 때","중계: 선수가 중원에서 공을 빼앗길 때","중계: 팀이 코너킥 기회를 얻어낼 때","중계: 선수가 프리킥을 차러 나올 때","중계: 슈팅이 골포스트를 때릴 때","중계: 점수가 2대 1이 되는 골이 터질 때","중계: 전반이 끝나는 휘슬이 울릴 때","중계: 선수가 박스 안에서 쓰러질 때","중계: 비디오 판독이 상황을 확인 중일 때","정말 멋진 골을 보고 감탄할 때(속어)","팬들이 환호하며 난리가 났을 때","팬들이 선수들에게 힘내라고 외칠 때","오늘이 경기가 열리는 날이라고 말할 때","한 시즌 내내 경기를 볼 수 있는 표를 말할 때","원정 팬들이 앉는 관중석을 말할 때","팬들이 다 같이 부르는 응원 구호를 말할 때","오프사이드인데 안 불었다고 항의할 때","억울한 판정으로 이길 걸 놓쳤다고 말할 때","중요한 순간에 겁먹고 무너졌다고 말할 때","팀이 트로피를 노린다고 말할 때","우승을 두고 팀들이 다투는 시즌일 때","골문을 지키는 포지션을 말할 때","수비 뒤 공간까지 나오는 골키퍼를 말할 때","수비 중앙에서 막는 선수를 말할 때","측면 수비를 맡은 선수를 말할 때","수비도 하고 공격 가담도 많은 측면 선수를 말할 때","수비 라인 뒤를 책임지는 수비수를 말할 때","수비진 앞에서 공격을 끊는 미드필더를 말할 때","중원에서 공격과 수비를 이어 주는 선수를 말할 때","공격수 뒤에서 기회를 만드는 미드필더를 말할 때","공격과 수비를 오가며 많이 뛰는 미드필더를 말할 때","경기를 풀어 가는 창의적인 선수를 말할 때","측면에서 달리며 공격하는 선수를 말할 때","골을 넣는 임무의 최전방 선수를 말할 때","최전방 중앙에 서는 공격수를 말할 때","높이로 공을 받아 주는 장신 공격수를 말할 때","내려와서 연결하는 가짜 공격수 전술을 말할 때","공격형 미드필더를 등번호로 부를 때","팀의 완장을 찬 대표 선수를 말할 때","경기 중에 투입되는 선수를 말할 때","후보 선수들이 앉아 있는 자리를 말할 때","경기를 시작하는 11명을 발표할 때","수비수 4명을 한 줄로 세우는 전술을 말할 때","수비수 3명을 한 줄로 세우는 전술을 말할 때","선수들의 배치를 숫자로 말할 때","영국에서 팀을 이끄는 사람을 말할 때","경기장에서 경기를 진행하는 심판을 말할 때","터치라인에서 깃발을 드는 심판을 말할 때","교체 판을 들어 올리는 심판을 말할 때","상대를 걸어 넘어뜨려 반칙을 했을 때","선수가 손으로 공을 건드렸을 때","반칙에도 공격이 유리해서 경기를 계속 시킬 때","직접 슈팅으로 골이 안 되는 프리킥일 때","공이 옆선 밖으로 나가 손으로 던져 넣을 때","공이 골라인 밖으로 나가 골키퍼가 찰 때","공이 골라인 밖으로 나가 코너에서 찰 때","경기를 시작하거나 골 뒤에 다시 시작할 때","정규 시간이 모두 끝났을 때","비기면 추가로 더 뛰는 시간을 말할 때","연장전 뒤 키커들이 한 명씩 차서 승부를 낼 때","심판이 노란 카드로 경고했을 때","같은 선수가 노란 카드를 두 번 받았을 때","경고 없이 바로 퇴장 카드를 받았을 때","심판 판정에 말과 행동으로 항의했을 때","넘어진 척 연기해서 반칙을 얻으려 할 때","시간을 끌려고 늦게 던지거나 천천히 걸을 때","미끄러지며 발을 뻗어 공을 빼앗을 때","상대가 다칠 수 있는 위험한 동작일 때","수비수들이 한꺼번에 올라가 오프사이드를 만들 때","공격수가 오프사이드가 아니라고 판정될 때","공이 골라인을 넘었는지 기술로 판별할 때","심판이 경기장 옆 화면으로 비디오를 볼 때","골이 들어갔지만 반칙이나 오프사이드로 취소될 때","경기 끝을 알리는 호루라기가 울릴 때","페널티킥을 찰 공이 놓이는 지점을 말할 때","경기장의 긴 옆 경계선을 말할 때","감독이 서서 지시하는 경기장 옆 구역을 말할 때","경기나 훈련 전에 몸을 서서히 데울 때","운동을 마치고 몸을 정리할 때","근육을 늘려 부상을 막을 때","있는 힘껏 짧은 거리를 달릴 때","경기 내내 지치지 않는 체력을 말할 때","오래 달리고 버티는 힘을 말할 때","방향을 빠르게 바꾸는 몸놀림을 말할 때","근육을 키우려고 기구를 들 때","동료끼리 패스를 주고받는 연습을 말할 때","적은 인원이 작은 코트에서 하는 연습 경기를 말할 때","코너킥, 프리킥 같은 상황을 연습할 때","골대를 향해 반복해서 슈팅할 때","새 시즌 전에 몸을 만드는 기간을 말할 때","오늘 하루 팀 훈련 시간을 말할 때","팀이 연습하는 구단 전용 경기장을 말할 때","선수 체력을 관리하는 코치를 말할 때","골키퍼만 따로 가르치는 코치를 말할 때","허벅지 뒤쪽 근육을 다쳤을 때","근육이 늘어나 다친 상태를 말할 때","경기 중 근육이 갑자기 뭉쳐 아플 때","운동 뒤 몸이 쉬면서 회복될 때","얼음물에 몸을 담가 피로를 풀 때","부상 뒤 운동으로 몸을 다시 만들 때","부상에서 다 나아 뛸 수 있을 때","실전 경기를 뛸 수 있는 몸 상태를 말할 때","선수가 다쳐서 뛰지 못할 때","이적이 가능한 기간을 말할 때","선수를 사 올 때 구단끼리 주고받는 돈을 말할 때","새로 영입한 선수를 말할 때","선수를 다른 팀에 잠시 빌려 보낼 때","계약이 끝난 선수가 이적료 없이 옮길 때","일정 금액을 내면 선수를 데려갈 수 있다는 계약 조항을 말할 때","선수와 계약 기간을 더 늘릴 때","계약 기간이 끝나서 소속이 없는 상태일 때","선수 대신 협상하는 사람을 말할 때","이적 전에 몸 상태를 검사할 때","기자가 이적이 확정됐다고 알릴 때","이적 계약이 모두 끝났을 때","영입하려고 이적료 제안을 보낼 때","이적 시장이 닫히는 마지막 날을 말할 때","어린 선수들을 키우는 구단 시설을 말할 때","선수를 찾아다니며 지켜보는 사람을 말할 때","팀에 등록된 전체 선수들을 말할 때","팀의 주축 선수단인 1군을 말할 때","1군이 아닌 예비 선수단을 말할 때","구단을 대표하는 회장을 말할 때","구단을 소유한 사람을 말할 때","선수 영입과 구단 운영을 총괄하는 단장을 말할 때","구단이 선수들에게 주는 임금 총액을 말할 때","하부 리그에서 더 높은 리그로 올라갈 때","하위권이라 낮은 리그로 떨어질 때","가장 높은 등급의 리그를 말할 때"];
+
+// ───── 점수·출석·순위 (출석 점수 / 학습 점수 / 퀴즈 점수) ─────
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let PG={days:[],spoken:{},quizOk:0,perfect:0};
+try{const r=JSON.parse(localStorage.getItem("fe-prog")||"null");if(r)PG=Object.assign(PG,r)}catch(e){}
+if(!PG.days.includes(ds(new Date()))){PG.days.push(ds(new Date()));PG.days=PG.days.slice(-400);try{localStorage.setItem("fe-prog",JSON.stringify(PG))}catch(e){}}
+const streak=()=>{let n=0;const d=new Date();while(PG.days.includes(ds(d))){n++;d.setDate(d.getDate()-1)}return n};
+const SC=()=>{const a=PG.days.length*10,s=Object.keys(K).length*5+Object.keys(PG.spoken).length*3,q=PG.quizOk*10+PG.perfect*20;return{a,s,q,t:a+s+q}};
+const myDoc=()=>{const x=SC();return{a:x.a,s:x.s,q:x.q,t:x.t,days:PG.days.length,streak:streak(),n:NAME,at:Date.now()}};
+function saveP(){try{localStorage.setItem("fe-prog",JSON.stringify(PG))}catch(e){}syncSoon()}
+let NAME="";try{NAME=localStorage.getItem("fe-name")||""}catch(e){}
+const rr=()=>{if(tab!="rank")return;const a=document.activeElement;if(a&&a.id=="nm")return;R()};
+let DB=null,UI=null,ME=null,board=[],names={},syncT=null,lastW="",dbState="loading",rk="t";
+async function loadNames(){try{const ids=board.map(b=>b.id);const ps=await UI.profiles(ids);ids.forEach(i=>{names[i]=(ps&&ps[i]&&ps[i].name)||""})}catch(e){}rr()}
+async function initDb(){
+ try{
+  if(!window.claude||!claude.use)throw 0;
+  const db=await claude.use("db"),u=await claude.use("user");
+  if(!db||!u)throw 0;
+  DB=db;UI=u;ME=await u.id();
+  const t=setTimeout(()=>{if(dbState=="loading"){dbState="off";rr()}},10000);
+  DB.collection("scores").onSnapshot(sn=>{clearTimeout(t);board=sn.docs.map(d=>Object.assign({id:d.id},d.data()));if(dbState!="denied")dbState="on";loadNames();rr()},()=>{clearTimeout(t);dbState="off";rr()});
+  syncSoon();
+ }catch(e){dbState="off"}
+}
+function syncSoon(){
+ if(!DB||!ME||dbState=="denied")return;
+ clearTimeout(syncT);
+ syncT=setTimeout(async()=>{
+  const d=myDoc(),j=JSON.stringify([d.a,d.s,d.q,d.days,d.streak,d.n]);
+  if(j==lastW)return;
+  try{await DB.doc("scores/"+ME).set(d);lastW=j}catch(e){dbState="denied";rr()}
+ },1500);
+}
+function nameCard(){return `<div class="card"><p class="mu">${NAME?"내 이름 (순위표에 이 이름으로 보여요)":"먼저 이름(닉네임)을 정해 주세요"}</p><input id="nm" class="ti" maxlength="12" autocomplete="off" placeholder="이름 또는 닉네임 (최대 12자)" value="${esc(NAME)}"><button class="pri" onclick="setName()">${NAME?"이름 바꾸기":"이름 저장"}</button></div>`}
+function setName(){const v=($("#nm").value||"").replace(/[<>&"']/g,"").trim().slice(0,12);if(!v){msg("이름을 1글자 이상 입력해 주세요.");return}NAME=v;try{localStorage.setItem("fe-name",v)}catch(e){}lastW="";msg("");syncSoon();R()}
+function rank(){
+ const s=SC();
+ let h=nameCard()+`<div class="card"><p class="mu">내 점수</p><div class="sc">${s.t}점</div><p>출석 ${s.a} · 학습 ${s.s} · 퀴즈 ${s.q}</p><p class="mu">출석 ${PG.days.length}일(연속 ${streak()}일) · 외운 표현 ${Object.keys(K).length}개 · 퀴즈 정답 ${PG.quizOk}개</p><p class="tip">출석: 하루 접속 10점 · 학습: 외운 표현 5점, 말하기 80점 이상 3점 · 퀴즈: 정답 10점, 10문제 만점 보너스 20점</p></div>`;
+ h+=`<div class="row">`+[["t","종합"],["a","출석"],["s","학습"],["q","퀴즈"]].map(k=>`<button class="chip${rk==k[0]?" on":""}" onclick="rk='${k[0]}';R()">${k[1]}</button>`).join("")+`</div>`;
+ if(dbState=="on"){
+  const rows=board.filter(b=>b.id!=ME).concat([Object.assign({id:ME},myDoc())]).sort((x,y)=>(y[rk]||0)-(x[rk]||0));
+  h+=`<div class="card">${rows.map((r,i)=>`<div class="li"><b>${i+1}. ${esc((r.id==ME?(NAME||"나"):(r.n||names[r.id]||"익명"))+(r.id==ME?" (나)":""))}</b><span>${r[rk]||0}점 <span class="mu">(출석 ${r.a||0} · 학습 ${r.s||0} · 퀴즈 ${r.q||0})</span></span></div>`).join("")}<p class="mu">참여 ${rows.length}명 · 이름과 점수는 이 앱을 여는 사람에게 보여요.</p></div>`;
+ }else h+=`<div class="card"><p class="mu">${dbState=="loading"?"순위를 불러오는 중…":dbState=="denied"?"점수를 올릴 권한이 없어요. 앱 주인에게 참여 권한을 요청해 주세요.":"앱 주인이 공유한 링크를 로그인한 상태로 열면 다른 사람과 점수를 비교할 수 있어요. 지금은 내 점수만 보여요."}</p></div>`;
+ return h}
 let sp={m:"dlg",d:null,s:0,sc:[],hint:false,res:null,i:0,ex:0};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -458,7 +504,7 @@ function listen(cb){
  r.start()}
 const LS=()=>DL[sp.d][1];
 const TG=()=>{const d=pool()[sp.i].d;return sp.ex?d[3].replace(/[“”]/g,""):d[1]};
-const setR=(t,tg)=>{sp.res={t,sc:score(tg,t)};R()};
+const setR=(t,tg)=>{sp.res={t,sc:score(tg,t)};if(sp.res.sc>=80){PG.spoken[tg.toLowerCase().slice(0,60)]=1;saveP()}R()};
 const IN=f=>`<input id="ti" class="ti" placeholder="입력 또는 키보드 🎤로 말하기" autocomplete="off" autocapitalize="off"><button class="opt" onclick="${f}()">입력 확인</button>`;
 const bub=l=>`<div class="bub ${l[0]}">${l[1]}<div class="mu">${l[2]}</div></div>`;
 const resH=(tg,ex)=>`<div class="card"><div class="sc">${sp.res.sc}점</div><p class="mu">내 답: ${esc(sp.res.t)}</p><p>${sp.res.sc>=80?"좋아요! 거의 정확해요.":sp.res.sc>=50?"괜찮아요. 한 번 더 해 볼까요?":"다시 들어 보고 따라 해 보세요."}</p><p class="ex">${tg}</p><button class="opt" onclick="say(${ex})">🔊 모범 발음 듣기</button></div>`;
@@ -482,14 +528,21 @@ function dlg(){
 function shadow(){
  const p=pool();sp.i=((sp.i%p.length)+p.length)%p.length;const d=p[sp.i].d;
  return `<div class="row"><button class="chip${sp.ex?"":" on"}" onclick="sp.ex=0;sp.res=null;R()">표현</button><button class="chip${sp.ex?" on":""}" onclick="sp.ex=1;sp.res=null;R()">예문</button></div><div class="card">${svg(d[4])}<h2 class="en">${TG()}</h2><p class="mu">${d[2]}</p><button class="opt" onclick="say(TG())">🔊 듣기</button>${sp.res?"":`<button class="pri" onclick="micS()">🎤 따라 말하기</button>`+IN("chkS")}</div>${sp.res?resH(TG(),"TG()")+`<button class="pri" onclick="sp.res=null;R()">다시 말하기</button>`:""}<div class="nav"><button onclick="sp.i--;sp.res=null;R()" aria-label="이전">◀</button><button onclick="sp.i++;sp.res=null;R()" aria-label="다음">▶</button></div><p class="mu" style="text-align:center">${sp.i+1} / ${p.length}</p>`}
-function speak_(){return `<div class="row"><button class="chip${sp.m=="dlg"?" on":""}" onclick="sp.m='dlg';sp.res=null;R()">대화 연습</button><button class="chip${sp.m=="sh"?" on":""}" onclick="sp.m='sh';sp.res=null;R()">따라 말하기</button></div>`+(sp.m=="dlg"?dlg():shadow())}
+function micT(){const t=pool()[sp.k].d[1];listen(x=>setR(x,t))}
+function chkT(){const x=$("#ti").value.trim();if(x)setR(x,pool()[sp.k].d[1])}
+function sit(){
+ const p=pool();sp.k=(((sp.k||0)%p.length)+p.length)%p.length;const n=p[sp.k].n,d=D[n];
+ return `<div class="card"><p class="mu">상황 말하기 · 이럴 때 뭐라고 말할까요?</p><h2>${SIT[n]}</h2><button class="opt" onclick="sp.hint=!sp.hint;R()">${sp.hint?d[2]+" · "+d[1][0]+"…":"힌트 보기"}</button>${sp.res?"":`<button class="pri" onclick="micT()">🎤 말하기</button>`+IN("chkT")}</div>${sp.res?resH(d[1],"D["+n+"][1]")+`<p class="ex">${d[3]}</p><button class="pri" onclick="sp.res=null;R()">다시 말하기</button>`:""}<div class="nav"><button onclick="sp.k--;sp.res=null;sp.hint=false;R()" aria-label="이전">◀</button><button onclick="sp.k++;sp.res=null;sp.hint=false;R()" aria-label="다음">▶</button></div><p class="mu" style="text-align:center">${sp.k+1} / ${p.length}</p>`}
+function speak_(){return `<div class="row"><button class="chip${sp.m=="dlg"?" on":""}" onclick="sp.m='dlg';sp.res=null;R()">대화 연습</button><button class="chip${sp.m=="sh"?" on":""}" onclick="sp.m='sh';sp.res=null;R()">따라 말하기</button><button class="chip${sp.m=="sit"?" on":""}" onclick="sp.m='sit';sp.res=null;sp.hint=false;R()">상황 말하기</button></div>`+(sp.m=="dlg"?dlg():sp.m=="sit"?sit():shadow())}
 function R(){
  const p=pool();$("#pg").textContent=`외운 표현 ${p.filter(x=>K[x.n]).length} / ${p.length}`;
  $("#cats").innerHTML=Object.keys(CAT).map(k=>`<button class="chip${cat==k?" on":""}" onclick="cat='${k}';i=0;sp.i=0;sp.res=null;flip=false;q=null;R()">${CAT[k]}</button>`).join("");
- $("#tabs").innerHTML=[["card","암기"],["quiz","퀴즈"],["list","목록"],["talk","말하기"]].map(t=>`<button class="tab${tab==t[0]?" on":""}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join("");
- $("#v").innerHTML=tab=="card"?card_():tab=="quiz"?quiz():tab=="list"?list():speak_();
+ $("#tabs").innerHTML=[["card","암기"],["quiz","퀴즈"],["list","목록"],["talk","말하기"],["rank","순위"]].map(t=>`<button class="tab${tab==t[0]?" on":""}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join("");
+ $("#v").innerHTML=tab=="card"?card_():tab=="quiz"?quiz():tab=="list"?list():tab=="rank"?rank():speak_();
 }
+if(!NAME)tab="rank";
 R();
+initDb();
 </script>
 </body>
 </html>
